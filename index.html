@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="3R - Videojuego educativo de supervivencia desarrollado en Unity 6.6 (WebGL). Proyecto de Ingeniería I - TIC, Ingeniería Multimedia, UNAD.">
+  <title>3R | Proyecto Universitario - Ingeniería Multimedia UNAD</title>
+  
+  <!-- Google Fonts: Tipografía con carácter para títulos (Space Grotesk) y legible para cuerpo (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y SISTEMA DE DISEÑO (FLAT & ACCESIBLE - CONTRASTE AA)
+       ========================================================================== */
+    :root {
+      --color-primary: #2E7D32;       /* Verde ecológico (contraste > 4.5:1 con texto blanco) */
+      --color-primary-dark: #1B5E20;  /* Verde hover */
+      --color-dark: #263238;          /* Gris carbón para textos y fondos oscuros */
+      --color-accent: #E65100;        /* Naranja óxido (contraste > 4.5:1 con texto blanco) */
+      --color-accent-dark: #BF360C;   /* Naranja hover */
+      --color-bg: #FAF6EE;            /* Crema base */
+      --color-surface: #FFFFFF;       /* Blanco puro para tarjetas */
+      --color-surface-alt: #EFECE6;   /* Crema oscuro para bloques alternos */
+      --color-border: #D7D2C8;        /* Borde plano sutil */
+      --color-text: #263238;          /* Texto principal */
+      --color-text-muted: #455A64;    /* Texto secundario */
+      
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      
+      --nav-height: 70px;
+      --radius: 8px;
+      --container-max: 1120px;
+      --transition: 0.2s ease-in-out;
+    }
+
+    /* ==========================================================================
+       2. RESET Y ESTILOS BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Foco visible para navegación por teclado (Accesibilidad) */
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    /* Enlace saltar al contenido principal */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--color-dark);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      z-index: 2000;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--color-dark);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 28px;
+      background-color: var(--color-primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    section:nth-of-type(even) {
+      background-color: var(--color-surface-alt);
+    }
+
+    /* ==========================================================================
+       3. BOTONES (FLAT)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.85rem 1.6rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background-color: var(--color-accent-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+    .btn-secondary:hover {
+      background-color: var(--color-primary-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-dark);
+      border-color: var(--color-dark);
+    }
+    .btn-outline:hover {
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-lg {
+      padding: 1.05rem 2.1rem;
+      font-size: 1.15rem;
+    }
+
+    /* ==========================================================================
+       4. MENÚ DE NAVEGACIÓN FIJO
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+      z-index: 1000;
+      border-bottom: 3px solid var(--color-primary);
+    }
+
+    .navbar .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background-color: var(--color-primary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0.35rem;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #FAF6EE;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 4px;
+      transition: background-color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       5. SECCIÓN 1: INICIO / HERO
+       ========================================================================== */
+    .hero {
+      margin-top: var(--nav-height);
+      background-color: var(--color-dark);
+      color: #FAF6EE;
+      padding: 5.5rem 0;
+      border-bottom: 6px solid var(--color-accent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #E0E0E0;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-card {
+      background-color: #37474F;
+      border: 2px solid #546E7A;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .hero-card h2 {
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h2::before {
+      background-color: var(--color-accent);
+      height: 20px;
+    }
+
+    .meta-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .meta-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #455A64;
+      font-size: 0.95rem;
+    }
+
+    .meta-list li:last-child {
+      border-bottom: none;
+    }
+
+    .meta-list strong {
+      color: #A5D6A7;
+    }
+
+    /* ==========================================================================
+       6. TARJETAS Y GRIDS GENERALES
+       ========================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      color: var(--color-primary-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 4px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-accent {
+      background-color: var(--color-accent);
+    }
+
+    /* ==========================================================================
+       7. SECCIÓN 6: LIBRO DE PRODUCCIÓN (ACORDEÓN ACCESIBLE)
+       ========================================================================== */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .accordion-item {
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      background-color: var(--color-surface);
+      border: none;
+      padding: 1.15rem 1.5rem;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color var(--transition);
+    }
+
+    .accordion-header:hover {
+      background-color: var(--color-surface-alt);
+    }
+
+    .accordion-header[aria-expanded="true"] {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .accordion-icon {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .accordion-panel {
+      padding: 1.25rem 1.5rem;
+      border-top: 2px solid var(--color-border);
+      background-color: var(--color-surface);
+    }
+
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       8. SECCIÓN 7: GALERÍA DE PIEZAS GRÁFICAS + LIGHTBOX
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+      background-color: #CFD8DC;
+    }
+
+    .gallery-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-btn:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(38, 50, 56, 0.94);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-content {
+      max-width: 900px;
+      width: 100%;
+      background-color: var(--color-surface);
+      border-radius: var(--radius);
+      padding: 1rem;
+      position: relative;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background-color: #1C262B;
+      border-radius: 4px;
+    }
+
+    .lightbox-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.85rem;
+      gap: 1rem;
+    }
+
+    .lightbox-caption {
+      font-weight: 600;
+      color: var(--color-dark);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       9. TABLAS RESPONSIVAS (CONTROLES Y RECURSOS)
+       ========================================================================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface);
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.95rem 1.2rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    th {
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8F6F0;
+    }
+
+    kbd {
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       10. SECCIÓN 10: PROTOTIPO WEBGL (IFRAME 16:9 RESPONSIVO)
+       ========================================================================== */
+    .alert-box {
+      background-color: #FFF3E0;
+      border-left: 6px solid var(--color-accent);
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .webgl-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #1C262B;
+      border: 3px solid var(--color-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .webgl-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .webgl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       11. SECCIÓN 11: CRÉDITOS, APA 7 Y FOOTER
+       ========================================================================== */
+    .apa-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .apa-list li {
+      padding-left: 2rem;
+      text-indent: -2rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .ethics-note {
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    footer {
+      background-color: var(--color-dark);
+      color: #FAF6EE;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       12. MEDIA QUERIES (RESPONSIVE MÓVIL Y TABLET)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background-color: var(--color-dark);
+        flex-direction: column;
+        padding: 1rem 1.5rem;
+        border-bottom: 3px solid var(--color-primary);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 12px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Enlace de accesibilidad para saltar al contenido -->
+  <a href="#sinopsis" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ========================================================================
+       MENÚ DE NAVEGACIÓN FIJO
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#inicio" class="brand" aria-label="Inicio - Proyecto 3R">
+        <span>3R</span>
+        <span class="brand-badge">WebGL</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú de navegación">
+        Menú ☰
+      </button>
+
+      <nav id="navMenu" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sinopsis">Sinopsis</a></li>
+          <li><a href="#problematica">Problemática</a></li>
+          <li><a href="#objetivos">Objetivos</a></li>
+          <li><a href="#publico">Público</a></li>
+          <li><a href="#libro-produccion">Libro</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#sistema">Sistema</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#prototipo">Prototipo</a></li>
+          <li><a href="#creditos">Créditos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. INICIO / HERO
+         ====================================================================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tag">Ingeniería Multimedia • UNAD</span>
+          <h1>3R</h1>
+          <!-- REEMPLAZAR: Frase corta o eslogan oficial de tu videojuego -->
+          <p class="Reduce, Reutiliza, Recicla o muere">
+            Sobrevive a un mundo sepultado bajo residuos. Reducir, reutilizar y reciclar son tus únicas armas para detener a los zombies de basura y sintetizar la cura del planeta.
+          </p>
+          <div class="hero-actions">
+            <a href="#prototipo" class="btn btn-primary btn-lg">Jugar ahora</a>
+            <!-- REEMPLAZAR: Enlace directo al video tráiler o gameplay en YouTube -->
+            <a href="https://youtu.be/zcXdELCtvJg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Ver tráiler en YouTube</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Ficha técnica del proyecto">
+          <h2>Ficha Académica</h2>
+          <ul class="meta-list">
+            <li><strong>Autor:</strong> Sebastian Restrepo</li>
+            <li><strong>Programa:</strong> Ingeniería Multimedia</li>
+            <li><strong>Institución:</strong> Universidad Nacional Abierta y a Distancia (UNAD)</li>
+            <li><strong>Curso:</strong> Proyecto de Ingeniería I - TIC (202456921)</li>
+            <li><strong>Motor y Plataforma:</strong> Unity 6.6 / WebGL (Unity Play)</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. SINOPSIS
+         ====================================================================== -->
+    <section id="sinopsis">
+      <div class="container">
+        <h2>Sinopsis</h2>
+        <div class="card">
+          <!-- REEMPLAZAR: Ajusta o amplía la narrativa de tus 3 capítulos si lo deseas -->
+          <p>
+            El planeta quedó enterrado bajo su propia basura. En 3R, un superviviente recorre un mundo posapocalíptico donde los residuos cobraron vida: zombis hechos de empaques, envases, papel y latas que persiguen todo lo que se mueve. Su única arma eficaz son las <strong>3R: Reducir, Reutilizar y Reciclar</strong>.
+          </p>
+          <p>
+            Cada zombi se vence con una R distinta, y elegir la correcta a partir de su color y su forma es lo que permite avanzar. Al caer, dejan fragmentos de una cura para el planeta. Si el jugador reúne diez, el mundo empieza a sanar. Y quien quiera medir su resistencia puede probar el modo Supervivencia:<strong>¿cuánto tiempo aguantas?</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PROBLEMÁTICA ABORDADA
+         ====================================================================== -->
+    <section id="problematica">
+      <div class="container">
+        <h2>Problemática Abordada</h2>
+        <div class="card">
+          <!-- REEMPLAZAR: Ajusta este párrafo (3-4 líneas) según el planteamiento exacto de tu documento -->
+          <p>
+            Colombia dispuso 12.149.386 toneladas de residuos sólidos en 2024, un 2,93 % más que el año anterior, en 249 sitios de disposición final, de los cuales 72 son botaderos a cielo abierto (Superintendencia de Servicios Públicos Domiciliarios [Superservicios], 2025). Reducir esa cifra es una meta global: la meta 12.5 del Objetivo de Desarrollo Sostenible 12 propone disminuir los desechos mediante prevención, reducción, reciclado y reutilización (Naciones Unidas, 2015).
+          </p>
+          <p>
+            Las 3R suelen explicarse como listas de consejos que se leen y se olvidan, no como decisiones que se toman en el momento. 3R convierte esas decisiones en juego: el jugador debe reconocer qué residuo tiene enfrente y elegir la R que funciona. Equivocarse no castiga, da una pista, así que el error enseña.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. OBJETIVOS
+         ====================================================================== -->
+    <section id="objetivos">
+      <div class="container">
+        <h2>Objetivos del Proyecto</h2>
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge">Objetivo General</span>
+            <h3>Propósito Central</h3>
+            <!-- REEMPLAZAR: Tu objetivo general exacto -->
+            <p>
+              Sensibilizar sobre reducir, reutilizar y reciclar mediante un videojuego web en el que el jugador aprende, jugando, qué R aplicar a cada tipo de residuo.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-accent">Objetivos Específicos</span>
+            <h3>Metas de Desarrollo</h3>
+            <!-- REEMPLAZAR: Tus 3 objetivos específicos exactos -->
+            <ul>
+              <li><strong>1. Construir</strong> en Unity 6.6 un prototipo funcional de vista cenital con estética de colores planos.</li>
+              <li><strong>2. Implementar</strong> las mecánicas centrales: movimiento, puntería, tres tipos de munición (una por R), zombis con una debilidad y error sin castigo.</li>
+              <li><strong>3. Ofrecer</strong> dos modos de juego, "Salva al mundo" y "Supervivencia", con un sistema de logros.</li>
+              <li><strong>4. Validar</strong> el prototipo con tres participantes y mejorarlo entre la versión 1 y la versión 2.</li>
+              <li><strong>5. Publicarlo</strong> en WebGL y documentar su arquitectura, sus decisiones de diseño y su proceso.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PÚBLICO OBJETIVO
+         ====================================================================== -->
+    <section id="publico">
+      <div class="container">
+        <h2>Público Objetivo</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Rango de Edad</h3>
+            <!-- REEMPLAZAR: Edad exacta definida en tu proyecto -->
+            <p>
+              De <strong>12 a 25 años</strong>, con foco en estudiantes de secundaria y universitarios.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Contexto y Perfil</h3>
+            <!-- REEMPLAZAR: Contexto socioeducativo o geográfico -->
+            <p>
+              Jóvenes colombianos que juegan en el computador, con sesiones cortas de <strong>3 a 10 minutos</strong> y sin experiencia previa en videojuegos. Sirve también a docentes que busquen un recurso complementario de educación ambiental.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Valor Pedagógico</h3>
+            <!-- REEMPLAZAR: Qué aporta el juego a este público -->
+            <p>
+              Relaciona cada tipo de residuo con la R que le corresponde, mediante color, forma y pista. Practica la decisión, no la memorización. Aporta a la meta 12.5 del ODS 12. Permite repetir partidas y mejorar la marca personal.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. LIBRO DE PRODUCCIÓN (ACORDEÓN + DESCARGA PDF)
+         ====================================================================== -->
+    <section id="libro-produccion">
+      <div class="container">
+        <h2>Libro de Producción (GDD)</h2>
+        <p>Explora las secciones técnicas y creativas que estructuran el desarrollo de <strong>3R</strong>:</p>
+
+        <div class="accordion" id="productionAccordion">
+          <!-- Parte 1 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="true" aria-controls="panel-1" id="acc-1">
+              <span>1. Concepto y Narrativa</span>
+              <span class="accordion-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="accordion-panel" id="panel-1" role="region" aria-labelledby="acc-1">
+              <!-- REEMPLAZAR: Resumen de tu concepto y capítulos -->
+              <p>
+                3R es un videojuego de supervivencia en vista cenital para navegador (WebGL), hecho en Unity 6.6. Una sola arena cerrada reúne al jugador y a los zombis de basura.
+              </p>
+              <p>
+               <strong>Premisa:</strong> la contaminación consumió el planeta y los residuos se levantaron como zombis.
+              </p>
+              <p>
+               <strong>Arco:</strong> menú, partida y cierre con victoria o derrota.
+              </p>
+              <p>
+               <strong>Tono:</strong> un mundo gris azulado y apagado, donde el amarillo de la cura es lo único cálido.
+              </p>
+              <p>
+               <strong>Mensaje:</strong> cada residuo pide una R distinta.
+              </p>
+            </div>
+          </div>
+
+          <!-- Parte 2 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" aria-controls="panel-2" id="acc-2">
+              <span>2. Personajes y Enemigos</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="panel-2" role="region" aria-labelledby="acc-2" hidden>
+              <!-- REEMPLAZAR: Descripción del protagonista y tipos de zombies de basura -->
+              <p>
+                <strong>Jugador:</strong> el superviviente, color claro (#F4F1DE), con 100 puntos de vida y un indicador del color de la R activa.
+              </p>
+              <p>
+                <strong>Enemigos:</strong>
+              </p>
+              <ul>
+                <li><strong>De empaques:</strong> cuadrado naranja, representa empaques y se vence con la munición <strong>Reducir</strong>.</li>
+                <li><strong>De envases:</strong> círculo azul, representa envases y se vence con la munición <strong>Reutilizar</strong>.</li>
+                <li><strong>De papel y latas:</strong> rombo verde, representa papel y latas y se vence con la munición <strong>Reciclar</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Parte 3 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" aria-controls="panel-3" id="acc-3">
+              <span>3. Mecánicas y Reglas de Juego</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="panel-3" role="region" aria-labelledby="acc-3" hidden>
+              <!-- REEMPLAZAR: Detalle de mecánicas de juego -->
+              <p>
+                <strong>R correcta:</strong> el zombi se vence y suelta un fragmento (en el modo Salva al mundo).
+              </p>
+              <p>
+                <strong>R incorrecta:</strong> el zombi no recibe daño y aparece una pista en pantalla. No hay castigo.
+              </p>
+              <p>
+                <strong>Contacto:</strong> el zombi que toca al jugador le quita vida.
+              </p>
+              <p>
+                <strong>Disparo:</strong> hay una breve espera entre disparos, y los zombis aparecen cada vez más seguido.
+              </p>
+              <p>
+                <strong>Victoria (Salva al mundo):</strong> reunir 10 fragmentos de cura.
+              </p>
+             <p> 
+                <strong>Derrota:</strong> quedarse sin vida.
+             </p>
+             <p>
+                <strong>Supervivencia:</strong> no hay fragmentos ni barra de cura. Un cronómetro cuenta el tiempo, y la dificultad sube porque aparecen más zombis a la vez.
+             </p>
+            </div>
+          </div>
+
+          <!-- Parte 4 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" aria-controls="panel-4" id="acc-4">
+              <span>4. Diseño de espacio y Modos</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="panel-4" role="region" aria-labelledby="acc-4" hidden>
+              <!-- REEMPLAZAR: Detalle de escenarios y curvas de dificultad -->
+               <p>
+                Hay una sola arena, de 32 × 18 unidades, rodeada de muros y sin obstáculos, para que todo se vea de un vistazo.
+               </p>
+              <p>
+                <strong>Modo Salvar el mundo:</strong> modo original, con objetivo y final. El jugador recolecta 10 fragmentos de cura hasta completar la barra. Al ganar, obtiene el logro "Salva al mundo".
+              </p>
+              <p>
+                <strong>Modo Supervivencia:</strong> el objetivo es resistir el mayor tiempo posible, con temporizador y sin fragmentos ni barra de cura. Las medallas se otorgan por tiempo: bronce al minuto, plata a los 2 minutos y oro a los 3 minutos.
+              </p>
+              <p>
+                <strong>Menús y navegación:</strong> el menú principal da acceso a "Modos de juego" y a la sala de logros. La escena de modos permite elegir entre los dos modos y tiene botón para volver. La sala de logros muestra las medallas obtenidas.
+              </p>
+              <p>
+                <strong>Logros y medallas:</strong>
+              </p>
+              <p>
+                <strong>Salvaste al mundo:</strong> se obtiene al ganar el modo <strong>Salvar el mundo</strong>.
+              </p>
+              <p>
+                <strong>Medalla de bronce:</strong> se obtiene al sobrevivir 1 minuto en el modo <strong>Supervivencia</strong>.
+              </p>
+              <p>
+                <strong>Medalla de plata:</strong> se obtiene al sobrevivir 2 minutos en el modo <strong>Supervivencia</strong>.
+              </p>
+              <p>
+                <strong>Medalla de oro:</strong> se obtiene al sobrevivir 3 minutos en el modo <strong>Supervivencia</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Parte 5 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" aria-controls="panel-5" id="acc-5">
+              <span>5. Dirección de Arte e Interfaz (UI/UX)</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="panel-5" role="region" aria-labelledby="acc-5" hidden>
+              <!-- REEMPLAZAR: Estilo visual, paleta de colores del juego y HUD -->
+              <p>
+                Estilo de colores planos, sin sombras ni texturas, con cámara ortográfica desde arriba. Cada color cumple una sola función.
+              </p>
+              <p>
+                <strong>Elementos:</strong>
+              </p>
+               <ul>
+                <li><strong>Fondo y muros:</strong> Color #1E232B</li>
+                <li><strong>Suelo:</strong> Color #2F3640</li>
+                <li><strong>Jugador y texto:</strong> Color #F4F1DE</li>
+                <li><strong>Reducir:</strong> Color #F2994A</li>
+                <li><strong>Reutilizar:</strong> Color #2D9CDB</li>
+                <li><strong>Reciclar:</strong> Color #27AE60</li>
+                <li><strong>Fragmento de cura:</strong> Color #F2C94C</li>
+                <li><strong>Vida / peligro:</strong> Color #EB5757</li>
+               </ul>          
+              <p>
+                <strong>Forma y color a la vez:</strong> cuadrado, círculo y rombo distinguen al zombi aunque no se perciba bien el color. Todos los elementos de juego superan el contraste de 3:1 sobre el suelo, y el texto claro supera 4,5:1 (World Wide Web Consortium, 2018).
+              </p>
+              <p>
+                <strong>Interfaz:</strong> barra de vida, barra de cura (o cronómetro en Supervivencia), R activa con color y texto, mensajes de pista y avisos de logro. Pantallas: menú principal, modos de juego, sala de logros, cómo jugar, créditos y pantalla final. Tipografía sans-serif gruesa (la de TextMeshPro) sobre lienzo de 960 × 540.
+              </p>
+              <p>
+                <strong>Logo:</strong> el logotipo muestra un "3R" grande en rojo, donde la R es la inicial compartida de Reducir, Reutilizar y Reciclar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Parte 6 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" aria-controls="panel-6" id="acc-6">
+              <span>6. Diseño Sonoro y Música</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" id="panel-6" role="region" aria-labelledby="acc-6" hidden>
+              <!-- REEMPLAZAR: Ambientación sonora y efectos -->
+              <p>
+                <strong>Dos capas:</strong> música de fondo en bucle (rock, a volumen bajo para no tapar los efectos) y efectos cortos de estilo retro y electrónico. Cada uno comunica un resultado: clic, disparo, acierto, error, fragmento recogido, daño, victoria y derrota. El mismo sonido del fragmento se usa al ganar una medalla. Los créditos de cada sonido están en la sección siguiente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REEMPLAZAR: Ruta o enlace al archivo PDF de tu Libro de Producción -->
+        <a href="docs/Libro de producción.pdf" download="Libro de Produccion-3R.pdf" class="btn btn-primary">
+          Descargar Libro de Producción (PDF)
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. PIEZAS GRÁFICAS RELEVANTES (GALERÍA CON LIGHTBOX - 8 ESPACIOS)
+         ====================================================================== -->
+    <section id="galeria">
+      <div class="container">
+        <h2>Piezas Gráficas Relevantes</h2>
+        <p>Haz clic en cualquier pieza para ampliarla y ver su descripción completa.</p>
+
+        <div class="gallery-grid">
+          <!-- REEMPLAZAR: Cambia los atributos src, alt y el texto de <figcaption> en las 8 piezas -->
+          
+          <!-- Pieza 1 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/3R Logo.png" data-caption="1. Portada oficial del videojuego 3R.">
+              <img src="img/3R Logo.png" alt="Portada oficial del videojuego 3R">
+            </button>
+            <figcaption class="gallery-caption">1. Logotipo de 3R</figcaption>
+          </figure>
+
+          <!-- Pieza 2 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/Protagonista.png" data-caption="2. Vista del personaje protagonista.">
+              <img src="img/Protagonista.png" alt="Personaje protagonista de 3R">
+            </button>
+            <figcaption class="gallery-caption">2. Diseño del personaje principal</figcaption>
+          </figure>
+
+          <!-- Pieza 3 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/Zombies de basura.png" data-caption="3. Zombies formados por residuos sólidos.">
+              <img src="img/Zombies de basura.png" alt="Arte de los Zombies hechos de basura">
+            </button>
+            <figcaption class="gallery-caption">3. Zombies de basura</figcaption>
+          </figure>
+
+          <!-- Pieza 4 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/Escenario.png" data-caption="4. Diseño de entorno postapocalíptico.">
+              <img src="img/Escenario.png" alt="Escenario postapocalíptico contaminado en Unity">
+            </button>
+            <figcaption class="gallery-caption">4. Escenario principal</figcaption>
+          </figure>
+
+          <!-- Pieza 5 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/HUD.png" data-caption="5. Menú principal de 3R.">
+              <img src="img/HUD.png" alt="Diseño de menús del videojuego">
+            </button>
+            <figcaption class="gallery-caption">5. Menú principal de 3R</figcaption>
+          </figure>
+
+          <!-- Pieza 6 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/Recursos.png" data-caption="6. Ítems recolectables fragmentos de la cura.">
+              <img src="img/Recursos.png" alt="ícono de  fragmentos de cura">
+            </button>
+            <figcaption class="gallery-caption">6. Fragmentos de cura</figcaption>
+          </figure>
+
+          <!-- Pieza 7 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/Sala de logros.png" data-caption="7. Captura de la Sala de Logros y sistema de medallas (Salva al mundo, Bronce, Plata y Oro).">
+              <img src="img/Sala de logros.png" alt="Vista de la sala de logros y medallas de supervivencia">
+            </button>
+            <figcaption class="gallery-caption">7. Sala de logros y medallas</figcaption>
+          </figure>
+
+          <!-- Pieza 8 -->
+          <figure class="gallery-item">
+            <button class="gallery-btn" data-full="img/Gameplay.png" data-caption="8. Captura en tiempo real del prototipo ejecutándose en Unity 6.6.">
+              <img src="img/Gameplay.png" alt="Captura de pantalla de jugabilidad en Unity 6.6">
+            </button>
+            <figcaption class="gallery-caption">8. Captura de gameplay en Unity 6.6</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. DESCRIPCIÓN DEL SISTEMA INTERACTIVO
+         ====================================================================== -->
+    <section id="sistema">
+      <div class="container">
+        <h2>Descripción del Sistema Interactivo</h2>
+
+        <!-- Mecánicas -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3>Mecánicas Principales</h3>
+          <!-- REEMPLAZAR: Ajusta las mecánicas exactas programadas en tu juego -->
+          <ul>
+            <li><strong>Recorrido:</strong> Menú principal → Modos de juego (Salva al mundo o Supervivencia) → partida → pantalla final (reiniciar o volver al menú). Desde el menú también se entra a la Sala de logros, a Cómo jugar y a Créditos.</li>
+            <li><strong>Reducir:</strong> Gestión eficiente de recursos y energía para evitar el desperdicio durante la exploración.</li>
+            <li><strong>Reutilizar:</strong> Aprovechamiento de objetos encontrados en el entorno para construir herramientas o barreras defensivas.</li>
+            <li><strong>Reciclar:</strong> Clasificación y procesamiento de residuos recolectados para purificar zonas y sintetizar fragmentos de la cura.</li>
+            <li><strong>Combate y Evasión:</strong> enfrentamiento o esquiva estratégica frente a oleadas de zombies de basura.</li>
+            <li><strong>Retroalimentación:</strong> barras de vida y de cura, color y texto de la R activa, pistas ante el error y sonidos para cada resultado.</li>
+            <li><strong>Arquitectura:</strong>cinco escenas (MainMenu, ModeSelect, Achievements, Game y Survival) y scripts en C# con roles claros: GameManager (partida, cronómetro y medallas), PlayerController, Projectile, ZombieBasura, ZombieSpawner, CurePickup, HUDController, AudioManager, Achievements y los controladores de menú. Los logros y el mejor tiempo se guardan en el navegador, sin servidor.</li>
+
+          </ul>
+        </div>
+
+        <!-- Tabla de Controles -->
+        <h3>Controles del Jugador</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Acción</th>
+                <th scope="col">Tecla / Entrada</th>
+                <th scope="col">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- REEMPLAZAR: Verifica que coincidan exactamente con tu Input System en Unity -->
+              <tr>
+                <td>Movimiento</td>
+                <td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o <kbd>Flechas</kbd></td>
+                <td>Desplaza al personaje por el escenario en cuatro direcciones.</td>
+              </tr>
+              <tr>
+                <td>Cambiar de munición</td>
+                <td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td>
+                <td>Cambia entre los diferentes tipos de munición, 1 para reducir, 2 para reutilizar y 3 para reciclar.</td>
+              </tr>
+              <tr>
+                <td>Disparar</td>
+                <td><kbd>Click Izquierdo</kbd></td>
+                <td>Utiliza la munición equipada para neutralizar zombies de basura.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modos de juego, Menú y Sala de Logros -->
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge">Modo Original</span>
+            <h3>Salva al Mundo</h3>
+            <p>
+              Campaña principal enfocada en la exploración y restauración ambiental. El jugador debe limpiar zonas contaminadas aplicando las 3R para reunir todos los <strong>fragmentos de la cura</strong> y erradicar la amenaza de los zombies de basura.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-accent">Modo Desafío</span>
+            <h3>Supervivencia</h3>
+            <p>
+              Modo arcade de resistencia por tiempo frente a oleadas crecientes de enemigos. El jugador obtiene medallas según su tiempo de supervivencia:
+            </p>
+            <ul>
+              <li><strong>Medalla de Bronce:</strong> Sobrevivir 1 minuto.</li>
+              <li><strong>Medalla de Plata:</strong> Sobrevivir 2 minutos.</li>
+              <li><strong>Medalla de Oro:</strong> Sobrevivir 3 minutos.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Menú Principal e Interfaz</h3>
+            <p>
+              Navegación intuitiva con acceso directo a la selección de modo de juego, acceso a la sala de logros y creditos.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Sala de Logros</h3>
+            <p>
+              Espacio interactivo donde se exhiben los trofeos desbloqueados por el jugador, incluyendo el tiempo record sobrevivido en modo supervivencia, la medalla de Salvar el mundo y las medallas de bronce, plata y oro del modo Supervivencia.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. RECURSOS UTILIZADOS
+         ====================================================================== -->
+    <section id="recursos">
+      <div class="container">
+        <h2>Recursos y Herramientas Utilizadas</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Categoría</th>
+                <th scope="col">Herramienta / Recurso</th>
+                <th scope="col">Uso en el Proyecto</th>
+                <th scope="col">Licencia / Fuente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- REEMPLAZAR: Añade o edita las herramientas específicas que usaste (ej. OpenToonz, Krita, Photoshop, etc.) -->
+              <tr>
+                <td>Motor de Videojuegos</td>
+                <td>Unity 6.6</td>
+                <td>Programación de mecánicas, física, UI y compilación a WebGL.</td>
+                <td>Licencia Personal / Educativa Unity</td>
+              </tr>
+              <tr>
+                <td>Lenguaje y IDE</td>
+                <td>C# / Visual Studio Code</td>
+                <td>Desarrollo de scripts de control, enemigos, logros y estados de juego.</td>
+                <td>MIT / Uso libre</td>
+              </tr>
+              <tr>
+                <td>Arte y Gráficos 2D/3D</td>
+                <td>Cloude Ai y Autoría propia</td>
+                <td>Diseño de personajes, sprites, escenarios y piezas de interfaz.</td>
+                <td>Apoyo en Cloude Ai y creación propia</td>
+              </tr>
+              <tr>
+                <td>Efectos de Sonido (SFX)</td>
+                <td>Freesound.org</td>
+                <td>Sonidos de recolección, pasos, impactos y alertas ambientales.</td>
+                <td>Creative Commons (CC0 / CC BY)</td>
+              </tr>
+              <tr>
+                <td>Publicación Web</td>
+                <td>https://play.unity.com/api/v1/games/game/0c090546-b2c3-4b56-9288-bd7dd46cc1dc/build/latest/frame</td>
+                <td>Alojamiento del build WebGL y despliegue del sitio de documentación.</td>
+                <td>Gratuito</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. PROTOTIPO WEBGL
+         ====================================================================== -->
+    <section id="prototipo">
+      <div class="container">
+        <h2>Prototipo WebGL Interactivo</h2>
+
+        <div class="alert-box" role="note">
+          <strong>Recomendación de uso:</strong> Para una mejor experiencia de rendimiento y control con teclado y ratón, se recomienda ejecutar este prototipo desde un <strong>computador de escritorio o portátil</strong> en navegadores modernos (Chrome, Brave, Edge o Firefox).
+        </div>
+
+        <div class="webgl-container">
+          <!-- REEMPLAZAR: Cambia el atributo src por el enlace "Embed" (iframe) que te entrega itch.io en la pestaña Distribute -> Embed game -->
+          <iframe 
+            src="https://play.unity.com/api/v1/games/game/0c090546-b2c3-4b56-9288-bd7dd46cc1dc/build/latest/frame" 
+            title="Prototipo jugable WebGL del videojuego 3R"
+            allow="autoplay; fullscreen; gamepad"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="webgl-actions">
+          <!-- REEMPLAZAR: Cambia href por la URL pública de tu juego en itch.io -->
+          <a href="https://play.unity.com/api/v1/games/game/0c090546-b2c3-4b56-9288-bd7dd46cc1dc/build/latest/frame" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Abrir en pantalla completa / nueva pestaña (Unity Play) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. CRÉDITOS, REFERENCIAS (APA 7) Y ÉTICA
+         ====================================================================== -->
+    <section id="creditos">
+      <div class="container">
+        <h2>Créditos y Referencias</h2>
+
+        <div class="grid-2" style="margin-bottom: 2rem;">
+          <article class="card">
+            <h3>Equipo y Dirección Académica</h3>
+            <ul>
+              <li><strong>Diseño, programación, arte, sonido y publicación:</strong> Sebastian Restrepo, estudiante de Ingeniería Multimedia, UNAD.</li>
+              <li><strong>Programa Académico:</strong> Ingeniería Multimedia</li>
+              <li><strong>Curso:</strong> Proyecto de Ingeniería I - TIC (Código: 202456921) Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI).</li>
+              <li><strong>Universidad:</strong> Universidad Nacional Abierta y a Distancia (UNAD)</li>
+              <li><strong>Validación con usuarios:</strong> gracias a Nicolás, Daniel y Santiago por sus ideas y pruebas.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Atribuciones de Sonido y Recursos</h3>
+            <!-- REEMPLAZAR: Lista los autores y enlaces exactos de los sonidos descargados de Freesound -->
+            <ul>
+              <li><strong>Musica de fondo:</strong> Rock Background Music, autor Migfus20 y licencia CC BY 4.0.</li>
+              <li><strong>Clic:</strong> VS Button Click 05, autor Vilkas_Sound y licencia CC BY 4.0.</li>
+              <li><strong>Derrota:</strong> Jingle_Lose_01, autor LittleRobotSoundFactory y CC BY 4.0.</li>
+              <li><strong>Disparo:</strong> projectile.wav, autor jeckkech y licencia CC0 1.0.</li>
+              <li><strong>Acierto:</strong> Hitmarker Sound Effect, autor User391915396 y licencia CC0 1.0.</li>
+              <li><strong>Error:</strong> Wrong Choice, autor unadamlar y licencia CC0 1.0.</li>
+              <li><strong>Fragmento:</strong> Coin Pickup Sound, autor Davidsraba y licencia CC0 1.0.</li>
+              <li><strong>Daño:</strong> Damage sound effect, autor Raclure y licencia CC0 1.0.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Referencias Bibliográficas (APA 7)</h3>
+        <div class="card">
+          <ul class="apa-list">
+            <!-- REEMPLAZAR: Ajusta o añade las referencias bibliográficas usadas en tu informe de Proyecto de Ingeniería I -->
+            <li>Creative Commons. (s. f.-a). <em>Attribution 4.0 International (CC BY 4.0)</em>. https://creativecommons.org/licenses/by/4.0/</li>
+            <li>Creative Commons. (s. f.-b). <em>CC0 1.0 Universal (CC0 1.0) Public Domain Dedication</em>. https://creativecommons.org/publicdomain/zero/1.0/</li>
+            <li>Freesound. (s. f.). <em>Freesound</em>. https://freesound.org/</li>
+            <li>Ministerio de Ambiente y Desarrollo Sostenible. (s. f.). <em>Gobierno unifica el código de colores para la separación de residuos en la fuente a nivel nacional</em>. https://www.minambiente.gov.co/gobierno-unifica-el-codigo-de-colores-para-la-separacion-de-residuos-en-la-fuente-a-nivel-nacional/</li>
+            <li>Naciones Unidas. (2015). <em>Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible</em>. (Resolución A/RES/70/1). Asamblea General.</li>
+            <li>Superintendencia de Servicios Públicos Domiciliarios. (2025). <em>Informe nacional de disposición final de residuos sólidos en Colombia 2024</em>. https://superservicios.gov.co/sites/default/files/2025-12/Informe-Nacional-de-Disposicion-Final-de-Residuos-Solidos-en-Combia-2024.pdf</li>
+            <li>Unity Technologies. (2026). <em>Unity User Manual</em>. https://docs.unity3d.com/Manual/index.html</li>
+            <li>World Wide Web Consortium. (2018). <em>Web Content Accessibility Guidelines (WCAG) 2.1</em>. https://www.w3.org/TR/WCAG21/</li>
+          </ul>
+        </div>
+
+        <aside class="ethics-note" aria-label="Nota sobre ética y uso responsable">
+          <h3>Nota de Ética, Atribución y Uso Responsable</h3>
+          <ul style="margin-bottom: 0;">
+            <li><strong>Representación.</strong> Los zombis son objetos hechos de residuos, no personas. El juego no representa ni estigmatiza a quienes viven del reciclaje ni a ninguna comunidad. No hay violencia gráfica ni sangre, y el mensaje no culpa al jugador: enseña qué decisión funciona con cada residuo.</li>
+            <li><strong>Contenido ambiental.</strong> Los colores de las R pertenecen al juego y no reemplazan el código de colores nacional para separar residuos en la fuente: blanco para aprovechables, negro para no aprovechables y verde para orgánicos (Ministerio de Ambiente y Desarrollo Sostenible, s. f.). El juego simplifica con fines educativos y no es una guía oficial.</li>
+            <li><strong>Datos personales.</strong> El juego no pide datos personales. Los logros y el mejor tiempo se guardan solo en el navegador de cada jugador, sin servidor. Si se borran los datos del sitio, se pierden. En la validación solo se usan nombres de pila.</li>
+            <li><strong>Atribución.</strong> Los sonidos vienen de Freesound con licencias CC0 y CC BY 4.0, y los de CC BY 4.0 se atribuyen a sus autores. Las formas son primitivas de Unity y la tipografía tiene licencia abierta.</li>
+            <li><strong>Uso de inteligencia artificial.</strong> <strong>Claude (Anthropic):</strong> apoyo en el código C#, las guías paso a paso, borradores de documentos y la miniatura generada por código. <strong>Gemini (Google):</strong> generación del código HTML de este sitio. <strong>Sonidos y arte del juego:</strong> no se usó IA; el audio es de bancos libres y las formas son primitivas de Unity. <strong>Revisión:</strong> todo se probó, revisó y ajustó por el autor antes de publicarse.</li>
+            <li><strong>Accesibilidad.</strong> Forma y color para distinguir enemigos, contraste verificado, texto claro, error sin castigo y controles simples. Limitaciones conocidas: requiere teclado y mouse, y no tiene pausa, volumen ajustable ni tamaño de texto configurable.</li>
+            <li><strong>Uso responsable.</strong> Es un proyecto académico, sin fines de lucro, pensado para la educación ambiental.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PIE DE PÁGINA
+       ======================================================================== -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 0.35rem;"><strong>3R — Videojuego Educativo de Supervivencia Ambiental</strong></p>
+      <p style="margin-bottom: 0;">Sebastian Restrepo • Ingeniería Multimedia • UNAD • Proyecto de Ingeniería I - TIC (202456921)</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL LIGHTBOX PARA LA GALERÍA
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-footer">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <button type="button" class="btn btn-outline" id="lightboxClose" aria-label="Cerrar imagen ampliada">Cerrar ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO (MENÚ MÓVIL, ACORDEÓN, LIGHTBOX Y NAVEGACIÓN ACTIVA)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Menú móvil desplegable
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.getElementById('navMenu');
+      const navLinksList = navMenu.querySelector('.nav-links');
+
+      navToggle.addEventListener('click', () => {
+        const isOpen = navLinksList.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen);
+      });
+
+      // Cerrar menú móvil al hacer clic en un enlace
+      navLinksList.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinksList.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 2. Acordeón accesible para el Libro de Producción
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const isExpanded = header.getAttribute('aria-expanded') === 'true';
+          const panelId = header.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          const icon = header.querySelector('.accordion-icon');
+
+          header.setAttribute('aria-expanded', !isExpanded);
+          panel.hidden = isExpanded;
+          icon.textContent = isExpanded ? '+' : '−';
+        });
+      });
+
+      // 3. Galería con Lightbox accesible (teclado y ratón)
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const galleryButtons = document.querySelectorAll('.gallery-btn');
+      let lastFocusedElement = null;
+
+      function openLightbox(btn) {
+        lastFocusedElement = document.activeElement;
+        const fullSrc = btn.getAttribute('data-full');
+        const captionText = btn.getAttribute('data-caption');
+        const altText = btn.querySelector('img').getAttribute('alt');
+
+        lightboxImg.src = fullSrc;
+        lightboxImg.alt = altText;
+        lightboxCaption.textContent = captionText;
+        lightbox.hidden = false;
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lightboxImg.src = '';
+        if (lastFocusedElement) {
+          lastFocusedElement.focus();
+        }
+      }
+
+      galleryButtons.forEach(btn => {
+        btn.addEventListener('click', () => openLightbox(btn));
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.hidden) {
+          closeLightbox();
+        }
+      });
+
+      // 4. Resaltado activo en el menú de navegación según el scroll
+      const sections = document.querySelectorAll('main section');
+      const navLinks = document.querySelectorAll('.nav-links a');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+</body>
+</html>
